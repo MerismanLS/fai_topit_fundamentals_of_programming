@@ -423,12 +423,12 @@ class Course:
             "avg_score": round(rep["avg_score"], 2),
             }
             )
-            if fmt == "json":
-                export_to_json(filepath, rows)
-            elif fmt == "csv":
-                export_to_csv(filepath, rows)
-            else:
-                raise ValidationError("Поддерживаются форматы: json, csv.")
+        if fmt == "json":
+            export_to_json(filepath, rows)
+        elif fmt == "csv":
+            export_to_csv(filepath, rows)
+        else:
+            raise ValidationError("Поддерживаются форматы: json, csv.")
         # --- Анализ памяти ---
     def get_memory_stats(self) -> dict:
         tracemalloc.start()

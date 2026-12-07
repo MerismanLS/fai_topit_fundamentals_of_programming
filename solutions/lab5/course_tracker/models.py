@@ -22,11 +22,11 @@ class Student:
 
     def validate(self) -> None:
         if not self.student_id or not self.student_id.strip() or " " in self.student_id:
-            raise ValidationError()
+            raise ValidationError("ID студента не может быть пустым или содержать пробелы.")
         if not self.full_name or not self.full_name.strip():
-            raise ValidationError()
+            raise ValidationError("ФИО студента не может быть пустым.")
         if not self.group or not self.group.strip():
-            raise ValidationError()
+            raise ValidationError("Учебная группа не может быть пустой.")
 
     def to_dict(self) -> dict:
         return {
@@ -39,12 +39,14 @@ class Student:
 
     @classmethod
     def from_dict(cls, data: dict) -> Student:
+        raw_active = data.get("active", True)
+        active = raw_active if isinstance(raw_active, bool) else str(raw_active).lower() == "true"
         return cls(
             student_id=str(data["student_id"]),
             full_name=str(data["full_name"]),
             group=str(data["group"]),
             date_of_registration=datetime.fromisoformat(data["date_of_registration"]),
-            active=bool(data["active"]),
+            active=active,
         )
 
 
@@ -68,18 +70,18 @@ class Lab:
 
     def validate(self, tags: Iterable[str] | None) -> None:
         if not self.lab_id or not self.lab_id.strip() or " " in self.lab_id:
-            raise ValidationError()
+            raise ValidationError("ID лабораторной работы не может быть пустым или содержать пробелы.")
         if not self.title or not self.title.strip():
-            raise ValidationError()
+            raise ValidationError("Название лабораторной работы не может быть пустым.")
         if self.max_score <= 0:
-            raise ValidationError()
+            raise ValidationError("Максимальный балл должен быть больше 0.")
 
         if tags is not None:
             normalized = set()
             for raw_tag in tags:
                 clean_tag = raw_tag.strip().lower()
                 if not clean_tag:
-                    raise ValidationError()
+                    raise ValidationError("Теги не могут содержать пустые значения.")
                 normalized.add(clean_tag)
             self.tags = normalized
 
@@ -129,11 +131,11 @@ class Submission:
 
     def validate(self) -> None:
         if self.attempt <= 0:
-            raise ValidationError()
+            raise ValidationError("Номер попытки должен быть положительным числом.")
         if self.score < 0:
-            raise ValidationError()
+            raise ValidationError("Результат не может быть отрицательным.")
         if self.status not in self.VALID_STATUSES:
-            raise ValidationError()
+            raise ValidationError(f"Недопустимый статус '{self.status}'. Доступны: submitted, accepted, rejected.")
 
     def to_dict(self) -> dict:
         return {
