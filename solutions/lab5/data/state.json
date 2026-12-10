@@ -1,0 +1,124 @@
+{
+  "students": [
+    {
+      "student_id": "s001",
+      "full_name": "Анна Смирнова",
+      "group": "P3120",
+      "date_of_registration": "2026-12-10T15:38:16.856017",
+      "active": true
+    },
+    {
+      "student_id": "s002",
+      "full_name": "Иван Петров",
+      "group": "P3120",
+      "date_of_registration": "2026-12-10T15:38:16.857089",
+      "active": true
+    },
+    {
+      "student_id": "s003",
+      "full_name": "Мария Соколова",
+      "group": "P3121",
+      "date_of_registration": "2026-12-10T15:38:16.859799",
+      "active": true
+    },
+    {
+      "student_id": "s004",
+      "full_name": "Дмитрий Волков",
+      "group": "P3121",
+      "date_of_registration": "2026-12-10T15:38:16.876043",
+      "active": false
+    }
+  ],
+  "labs": [
+    {
+      "lab_id": "lab_01",
+      "title": "Базовые типы и коллекции",
+      "description": "Работа со списками, словарями и множествами",
+      "max_score": 100.0,
+      "deadline": "2026-12-15T00:00:00",
+      "tags": [
+        "collections",
+        "python",
+        "types"
+      ]
+    },
+    {
+      "lab_id": "lab_02",
+      "title": "ООП и инкапсуляция",
+      "description": "Проектирование классов и валидация данных",
+      "max_score": 100.0,
+      "deadline": "2026-12-22T00:00:00",
+      "tags": [
+        "oop",
+        "python"
+      ]
+    },
+    {
+      "lab_id": "lab_03",
+      "title": "Итераторы и генераторы",
+      "description": "Ленивые вычисления и профилирование памяти",
+      "max_score": 50.0,
+      "deadline": "2026-12-29T00:00:00",
+      "tags": [
+        "generators",
+        "python"
+      ]
+    }
+  ],
+  "submissions": [
+    {
+      "student_id": "s001",
+      "lab_id": "lab_01",
+      "attempt": 1,
+      "score": 85.0,
+      "submitted_at": "2026-12-10T15:38:29.278268",
+      "comment": "Не учтены пустые коллекции",
+      "status": "rejected"
+    },
+    {
+      "student_id": "s001",
+      "lab_id": "lab_01",
+      "attempt": 2,
+      "score": 96.0,
+      "submitted_at": "2026-12-10T15:38:29.281145",
+      "comment": "Исправила замечания по стилю",
+      "status": "accepted"
+    },
+    {
+      "student_id": "s002",
+      "lab_id": "lab_01",
+      "attempt": 1,
+      "score": 72.0,
+      "submitted_at": "2026-12-10T15:38:29.303290",
+      "comment": "Базовая реализация",
+      "status": "accepted"
+    },
+    {
+      "student_id": "s003",
+      "lab_id": "lab_01",
+      "attempt": 1,
+      "score": 96.0,
+      "submitted_at": "2026-12-10T15:38:29.304572",
+      "comment": "Всё выполнено по ТЗ",
+      "status": "accepted"
+    },
+    {
+      "student_id": "s001",
+      "lab_id": "lab_02",
+      "attempt": 1,
+      "score": 90.0,
+      "submitted_at": "2026-12-10T15:38:29.307281",
+      "comment": "Готово к проверке",
+      "status": "accepted"
+    },
+    {
+      "student_id": "s002",
+      "lab_id": "lab_02",
+      "attempt": 1,
+      "score": 45.0,
+      "submitted_at": "2026-12-10T15:38:29.308832",
+      "comment": "Ошибка при пустом вводе",
+      "status": "rejected"
+    }
+  ]
+}
